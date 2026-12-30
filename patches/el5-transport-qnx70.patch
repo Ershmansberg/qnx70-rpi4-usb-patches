@@ -1,0 +1,23 @@
+--- a/el5sdk/src/transport_posix.cpp
++++ b/el5sdk/src/transport_posix.cpp
+@@ -319,6 +319,7 @@
+ #elif defined(__QNXNTO__)
+ 
+ #include <pthread.h>
++#include <sys/neutrino.h>
+ #include <sys/usbdci.h>
+ #include <ctime>
+ 
+@@ -403,7 +404,12 @@
+     usbd_connect_parm_t cp;
+     std::memset(&cp, 0, sizeof(cp));
+     cp.path = nullptr;
++#if defined(_NTO_VERSION) && (_NTO_VERSION < 710)
++    /* QNX 7.0 usbd stack expects vusb 0x0110 (io-usb-otg returns EPROGMISMATCH) */
++    cp.vusb = 0x0110;
++#else
+     cp.vusb = 0x1000;
++#endif
+     cp.vusbd = 0x0101;
+     cp.ident = &ident;
+     cp.funcs = &funcs;
