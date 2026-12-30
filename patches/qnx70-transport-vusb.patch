@@ -1,5 +1,5 @@
---- a/el5sdk/src/transport_posix.cpp
-+++ b/el5sdk/src/transport_posix.cpp
+--- a/src/transport_posix.cpp
++++ b/src/transport_posix.cpp
 @@ -319,6 +319,7 @@
  #elif defined(__QNXNTO__)
  

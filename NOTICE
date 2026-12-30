@@ -2,9 +2,9 @@ This repository contains patches and bring-up helpers for using the stock
 QNX Neutrino 7.0 USB stack with the BCM2711 PCIe root complex and VL805 xHCI
 controller on Raspberry Pi 4.
 
-No QNX SDK binaries, EL5 SDK sources/data, firmware or keys are included.
+No QNX SDK binaries, third-party SDK sources/data, firmware or keys are included.
 
 - Binary patch scripts operate on a local copy of stock QNX 7.0 files.
-- `patches/el5-transport-qnx70.patch` applies to the user's EL5 SDK source.
+- `patches/qnx70-transport-vusb.patch` applies to a USB client transport source file.
 - `src/pcie-vl805.c` is based on public BCM2711/VL805 hardware information
   and QNX device-memory APIs.
